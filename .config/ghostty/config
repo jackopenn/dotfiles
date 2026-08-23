@@ -1,4 +1,4 @@
-theme = light:Rose Pine Dawn, dark:Rose Pine Moon
+theme = light:Claude Light, dark:Claude Dark
 shell-integration-features = ssh-terminfo,ssh-env
 auto-update-channel = tip
 bell-features = system
