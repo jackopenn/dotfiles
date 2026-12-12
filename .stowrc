@@ -1,0 +1,4 @@
+--dotfiles
+--no-folding
+--target=~
+--ignore=\.DS_Store

@@ -30,10 +30,8 @@ Also install:
 git clone https://github.com/jackopenn/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-# Symlink everything to ~
-# --no-folding links individual files instead of whole directories, so apps
-# that write machine-specific files into ~/.config/<app> don't write into this repo
-stow --no-folding .
+# Symlink every package into ~ (or name some, e.g. `stow zsh git nvim`)
+stow */
 
 # Initialize Git LFS
 git lfs install
@@ -78,17 +76,33 @@ Rex panes and Neovim splits are kept separate: `Cmd` moves between Rex panes,
 | `Cmd-Shift-Enter` | Zoom pane (Rex default) |
 | `Alt-h/j/k/l` | Focus the Neovim split in that direction |
 
+## Layout
+
+Each top-level folder is a Stow package for one app. Inside a package, files
+mirror their path under `~`, with `dot-` standing in for the leading `.` so
+nothing in the repo is hidden:
+
+| Package | Repo path | Linked to |
+| --- | --- | --- |
+| `aerospace` | `aerospace/dot-aerospace.toml` | `~/.aerospace.toml` |
+| `git` | `git/dot-gitconfig` | `~/.gitconfig` |
+| `nvim` | `nvim/dot-config/nvim/` | `~/.config/nvim/` |
+| `rex` | `rex/dot-config/rex/init.lua` | `~/.config/rex/init.lua` |
+| `zsh` | `zsh/dot-zshrc` | `~/.zshrc` |
+
+`.stowrc` holds the flags, so plain `stow` picks them up when run from this folder:
+
+- `--dotfiles` turns `dot-` into `.` when linking.
+- `--no-folding` links individual files instead of whole directories, so apps
+  that write machine-specific files into `~/.config/<app>` don't write into this repo.
+- `--target=~` links into the home folder wherever the repo is cloned.
+
+To add an app, make a folder named after it, mirror the paths under `~` inside it
+(`dot-config/<app>/…` for `~/.config/<app>/…`), and run `stow <app>`.
+
 ## Uninstall
 
 ```bash
 cd ~/dotfiles
-stow -D .
+stow -D */          # or one package: stow -D rex
 ```
-
-## What's Included
-
-- Shell: `.zshrc`
-- Neovim: `.config/nvim/`
-- Git: `.gitconfig`
-- AeroSpace: `.aerospace.toml`
-- Rex: `.config/rex/init.lua`
