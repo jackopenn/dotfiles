@@ -14,7 +14,7 @@ Then install the command-line tools and applications used by these dotfiles:
 
 ```bash
 brew install stow neovim git-lfs
-brew install --cask aerospace ghostty git-credential-manager
+brew install --cask aerospace git-credential-manager
 ```
 
 Also install:
@@ -61,4 +61,3 @@ stow -D .
 - Neovim: `.config/nvim/`
 - Git: `.gitconfig`
 - AeroSpace: `.aerospace.toml`
-- Ghostty: `.config/ghostty/`
