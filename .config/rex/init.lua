@@ -1,0 +1,19 @@
+-- Rex config. Uses Rex's default shortcuts; add overrides below.
+--
+-- Check:   rex config check
+-- Apply:   rex config reload
+-- Inspect: rex keymap
+--
+-- Syntax:
+--   rex.bind("cmd+shift+d", "pane.split.down")               -- key -> action
+--   rex.bind("ctrl+a>c", "client.tab.new")                   -- key sequence
+--   rex.bind("alt+h", "pane.focus", { direction = "left" })  -- action with args
+--   rex.unbind("cmd+k")                                      -- drop a default
+--   rex.mode("resize", { exclusive = true })                 -- key mode
+--   rex.bind("resize/h", "pane.resize", { direction = "left" })
+--   rex.bind("resize/escape", "client.mode.exit")
+--
+-- List actions with: rex -C <client> actions  (see rex client ls)
+--
+-- Note: AeroSpace grabs ctrl+h/j/k/l, ctrl+1..9, ctrl+s, ctrl+tab, ctrl+-/=,
+-- ctrl+/ and ctrl+, globally, so Rex never sees those keys.

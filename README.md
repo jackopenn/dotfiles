@@ -61,3 +61,4 @@ stow -D .
 - Neovim: `.config/nvim/`
 - Git: `.gitconfig`
 - AeroSpace: `.aerospace.toml`
+- Rex: `.config/rex/init.lua`
