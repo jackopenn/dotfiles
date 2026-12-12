@@ -15,7 +15,9 @@ return {
             -- Configure pyright with venv detection
             vim.lsp.config('pyright', {
                 on_init = function(client)
-                    local venv_path = client.config.root_dir .. "/.venv"
+                    local root = client.config.root_dir
+                    if not root then return end
+                    local venv_path = root .. "/.venv"
                     if vim.fn.isdirectory(venv_path) == 1 then
                         local python_path = venv_path .. "/bin/python"
                         client.config.settings.python = client.config.settings.python or {}

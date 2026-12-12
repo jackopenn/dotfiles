@@ -77,7 +77,7 @@ automatically-unhide-macos-hidden-apps = false
     #                   keypadMinus, keypadMultiply, keypadPlus
     # - Arrows.         left, down, up, right
 
-    # All possible modifiers: cmd, ctrl, ctrl, shift
+    # All possible modifiers: cmd, alt, ctrl, shift
 
     # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
@@ -144,6 +144,13 @@ automatically-unhide-macos-hidden-apps = false
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     ctrl-shift-semicolon = 'mode service'
+
+    # Enter game mode (e.g. for WoW) so ctrl-* keys pass through to the app
+    ctrl-alt-g = 'mode game'
+
+# 'game' mode: only an escape hatch is bound, everything else passes through to the app.
+[mode.game.binding]
+    ctrl-alt-g = 'mode main'
 
 [workspace-to-monitor-force-assignment]
     S = 'secondary'

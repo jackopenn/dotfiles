@@ -1,8 +1,3 @@
--- Compatibility shim for telescope (ft_to_lang removed in Neovim 0.11)
-if not vim.treesitter.language.ft_to_lang then
-    vim.treesitter.language.ft_to_lang = vim.treesitter.language.get_lang
-end
-
 require("jack.remap")
 require("jack.set")
 

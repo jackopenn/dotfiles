@@ -4,8 +4,10 @@ return {
     },
     {
         "lewis6991/gitsigns.nvim",
-        opts = {
-            vim.keymap.set("n", "<leader>gp", ":Gitsigns preview_hunk<CR>")
-        }
+        lazy = false, -- keep signs on from startup; `keys` alone would lazy-load it
+        opts = {},
+        keys = {
+            { "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>", desc = "Preview git hunk" },
+        },
     }
 }

@@ -1,1 +1,5 @@
 .DS_Store
+
+# Machine-specific files Rex writes into ~/.config/rex
+.config/rex/ssh_config
+.config/rex/terminfo-hosts
