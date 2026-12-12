@@ -2,10 +2,10 @@ return {
     "f-person/auto-dark-mode.nvim",
     opts = {
         set_dark_mode = function()
-		    vim.cmd("colorscheme rose-pine-moon")
+            vim.cmd("colorscheme github_dark_default")
         end,
         set_light_mode = function()
-		    vim.cmd("colorscheme rose-pine-dawn")
+            vim.cmd("colorscheme github_light_default")
         end,
         update_interval = 1000 * 60, -- 1 minute
     }
