@@ -20,6 +20,8 @@ vim.opt.updatetime = 50
 vim.opt.termguicolors = true
 vim.opt.showmode = false
 
+vim.opt.signcolumn = "yes" -- always show, so git signs and diagnostics don't shift the text
+
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "markdown", "text" },
     callback = function()

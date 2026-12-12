@@ -2,13 +2,15 @@ return {
     'nvim-telescope/telescope.nvim', tag = 'v0.2.1',
     dependencies = {
         'nvim-lua/plenary.nvim',
-        -- optional but recommended
         { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     },
+    cmd = "Telescope",
+    keys = {
+        { "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Find files" },
+        { "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Live grep" },
+    },
     config = function()
-    local builtin = require("telescope.builtin")
-        vim.keymap.set("n", "<leader>ff", builtin.find_files, {})
-	    -- vim.keymap.set("n", "<leader>fg", builtin.git_files, {})
-	    vim.keymap.set("n", "<leader>fg", builtin.live_grep, {})
-    end
+        require("telescope").setup({})
+        require("telescope").load_extension("fzf")
+    end,
 }

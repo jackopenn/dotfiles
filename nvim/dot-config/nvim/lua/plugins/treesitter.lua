@@ -1,5 +1,7 @@
 return {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main', -- the install()/indentexpr API below is main-branch only
+    lazy = false,    -- main branch doesn't support lazy-loading
     build = ':TSUpdate',
     config = function()
         local langs = { "lua", "vim", "json", "python", "bash", "markdown", "markdown_inline" }
